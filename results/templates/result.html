@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>📊 Result Card — {{ student.name }}</h2>
+  <p style="color:#666; margin-bottom:24px; font-size:14px;">Roll No: {{ student.roll_number }} | Department: {{ student.department }}</p>
+
+  {% if marks %}
+  <table style="margin-bottom:24px;">
+    <tr><th>Subject</th><th>Marks Obtained</th><th>Total Marks</th><th>Status</th></tr>
+    {% for m in marks %}
+    <tr>
+      <td>{{ m.subject.name }}</td>
+      <td><strong>{{ m.marks_obtained }}</strong></td>
+      <td>{{ m.total_marks }}</td>
+      <td>{% if m.marks_obtained >= 40 %}<span style="color:green;">✅ Pass</span>{% else %}<span style="color:red;">❌ Fail</span>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  {% if result %}
+  <div style="background:#f0f4f8; border-radius:8px; padding:20px; display:flex; gap:32px; flex-wrap:wrap;">
+    <div><span style="font-size:13px; color:#666;">Total Marks</span><br><strong style="font-size:22px; color:#1F4E79;">{{ result.total_marks }}</strong></div>
+    <div><span style="font-size:13px; color:#666;">Percentage</span><br><strong style="font-size:22px; color:#1F4E79;">{{ result.percentage }}%</strong></div>
+    <div><span style="font-size:13px; color:#666;">Grade</span><br>
+      <span class="badge badge-{{ result.grade|lower|cut:'+' }}" style="font-size:22px; padding:6px 18px;">{{ result.grade }}</span>
+    </div>
+    <div><span style="font-size:13px; color:#666;">Result</span><br>
+      {% if result.grade == 'F' %}<strong style="font-size:18px; color:#c0392b;">❌ FAIL</strong>
+      {% else %}<strong style="font-size:18px; color:#1a7a4a;">✅ PASS</strong>{% endif %}
+    </div>
+  </div>
+  {% endif %}
+  {% else %}
+  <div class="empty">No marks entered yet. <a href="/add-marks/{{ student.id }}/">Enter marks →</a></div>
+  {% endif %}
+
+  <div style="margin-top:24px; display:flex; gap:12px;">
+    <a href="/add-marks/{{ student.id }}/" class="btn btn-success">✏️ Edit Marks</a>
+    <a href="/" class="btn btn-primary">← Back to Students</a>
+  </div>
+</div>
+{% endblock %}

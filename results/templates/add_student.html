@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="max-width:500px; margin:0 auto;">
+  <h2>➕ Add New Student</h2>
+  <form method="POST">
+    {% csrf_token %}
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" name="name" placeholder="e.g. Sanket Dolas" required>
+    </div>
+    <div class="form-group">
+      <label>Roll Number</label>
+      <input type="text" name="roll" placeholder="e.g. MCA2024001" required>
+    </div>
+    <div class="form-group">
+      <label>Department</label>
+      <input type="text" name="dept" placeholder="e.g. MCA" required>
+    </div>
+    <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;">Add Student</button>
+  </form>
+</div>
+{% endblock %}

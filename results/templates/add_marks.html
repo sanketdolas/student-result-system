@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="max-width:500px; margin:0 auto;">
+  <h2>📝 Enter Marks — {{ student.name }}</h2>
+  <p style="color:#666; margin-bottom:20px; font-size:14px;">Roll No: {{ student.roll_number }} | Dept: {{ student.department }}</p>
+  {% if subjects %}
+  <form method="POST">
+    {% csrf_token %}
+    {% for subject in subjects %}
+    <div class="form-group">
+      <label>{{ subject.name }} (out of 100)</label>
+      <input type="number" name="marks_{{ subject.id }}" min="0" max="100" placeholder="Enter marks" required>
+    </div>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;">Save & Calculate Result</button>
+  </form>
+  {% else %}
+  <div class="alert" style="background:#fff3cd; color:#856404;">
+    No subjects found. Please add subjects via <a href="/admin/">Admin Panel</a> first.
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

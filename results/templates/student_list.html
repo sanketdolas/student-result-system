@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+    <h2>👨‍🎓 All Students</h2>
+    <a href="/add-student/" class="btn btn-primary">+ Add Student</a>
+  </div>
+  {% if students %}
+  <table>
+    <tr>
+      <th>#</th><th>Name</th><th>Roll Number</th><th>Department</th><th>Actions</th>
+    </tr>
+    {% for s in students %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td><strong>{{ s.name }}</strong></td>
+      <td>{{ s.roll_number }}</td>
+      <td>{{ s.department }}</td>
+      <td class="actions">
+        <a href="/add-marks/{{ s.id }}/" class="btn btn-success">Enter Marks</a>
+        <a href="/result/{{ s.id }}/" class="btn btn-info">View Result</a>
+        <a href="/delete/{{ s.id }}/" class="btn btn-danger" onclick="return confirm('Delete this student?')">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <div class="empty">No students added yet. <a href="/add-student/">Add your first student →</a></div>
+  {% endif %}
+</div>
+{% endblock %}
